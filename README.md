@@ -19,6 +19,13 @@
 
 瀏覽器會快取 30 分鐘，新網站最慢半小時後出現。
 
+## 預覽圖
+
+每張卡片上方會自動顯示網站截圖，來源是 WordPress 的免費截圖服務 mshots。新網站第一次被看到時，截圖要幾秒到幾十秒才會產生，這段時間先顯示依網站名稱產生的點陣波形封面。
+
+想換成自己挑的圖：把圖片放進該網站的 repo（例如 `preview.png`），再在 `index.html` 的 `OVERRIDES` 加上
+`image: 'https://laierin615.github.io/<repo>/preview.png'`。
+
 ## 需要手動改 `index.html` 的情況
 
 都在 `<script>` 最上方的「設定區」：
