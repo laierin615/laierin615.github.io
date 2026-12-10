@@ -355,7 +355,7 @@ h1.glitch #title{animation:glitch .38s steps(2) 1}
 
   /* 不顯示的 repo：測試頁、舊版本、個人跳轉頁 */
   var HIDDEN_REPOS = [
-    'github-test', 'final-test', 'o', '-', 'ssc', 'dk',
+    'github-test', 'final-test', 'o', '-', 'ssc', 'dk', 'daily-patrol',
     'lailiai', 'erinlai', 'indigenous-science-game', 'indigenous-science-game-2', 'curriculumrpg'
   ];
 
@@ -366,6 +366,7 @@ h1.glitch #title{animation:glitch .38s steps(2) 1}
     'indigenous-cultural-learning-115': { title: '原民文化學習場域說明會', description: '115 年度營造原住民族文化學習場域實施計畫，核定說明會圖解。', category: 'talks', tag: '說明會' },
     'radiw-guyao':                      { title: 'Radiw 古謠×未來式', description: '帶學生一起完成仿古謠創作，2026/10/28 線上分享。', category: 'talks', tag: '線上分享' },
 
+    'grade5-block-classroom':      { title: '五年級代課：詩人心情偵探 × 算式拆解', description: '國語第十課〈山中寄情〉唱詩破案、數學整數四則運算拆解機，附 3D 方塊場景與全班經驗值。', category: 'teaching', tag: '代課' },
     'laierindateng':               { title: 'Dateng 野菜探險家', description: '野菜探險家課程主站，含 2026 原民教育論壇線上簡報。', category: 'teaching', tag: '課程教材' },
     'shanhai-podcast':             { title: '山海之聲 Podcast 專題', description: 'P3-03 期末專題：教材網站、教案與簡案。', category: 'teaching', tag: '課程教材' },
     'mblock-soccer-course':        { title: 'mBlock 足球機器人', description: '12 節課完整教材，含 Google Sheets 計分後台。', category: 'teaching', tag: '課程教材' },
@@ -401,7 +402,7 @@ h1.glitch #title{animation:glitch .38s steps(2) 1}
 
   /* 內建清單（2026/12/10）。GitHub 連不上時顯示這份；連得上就以即時資料為準。 */
   var SNAPSHOT = [
-    ['shanhai-podcast', '2026-11-24'], ['daily-patrol', '2026-11-17'], ['anzhen-magic-academy', '2026-11-16'],
+    ['grade5-block-classroom', '2026-12-10'], ['shanhai-podcast', '2026-11-24'], ['daily-patrol', '2026-11-17'], ['anzhen-magic-academy', '2026-11-16'],
     ['romantic-music-ebook', '2026-11-15'], ['radiw-guyao', '2026-10-28'], ['oral-exam-review', '2026-10-24'],
     ['saopo-songs-review', '2026-10-20'], ['little-bike-learning-island', '2026-10-12'], ['salimpo-school-resources', '2026-10-07'],
     ['amis-language-competition', '2026-10-07'], ['rewire-3d-guide', '2026-10-06'], ['fit-quest-loop', '2026-09-02'],
@@ -660,7 +661,7 @@ h1.glitch #title{animation:glitch .38s steps(2) 1}
   /* =====================================================================
    * 向 GitHub 取得即時 repo 清單（含快取與錯誤處理）
    * ===================================================================== */
-  var CACHE_KEY = 'shanhai-portal-repos-v1';
+  var CACHE_KEY = 'shanhai-portal-repos-v2';
 
   function readCache() {
     try {
