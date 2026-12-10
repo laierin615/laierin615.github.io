@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06090a">
+<title>賴奕芸的山海入口</title>
+<meta name="description" content="賴奕芸 Erin Lai 的個人入口網站：演講分享、教學網站與工作專案，全部從這裡進去。寧埔國小 Salimpo 阿美山海文化實驗小學課程研發主任。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: 終端機風。近黑底、等寬字、螢光綠主色；頂部狀態列，Hero 左標題右終端視窗，接指令式搜尋與篩選，各分類以 ~/目錄 呈現卡片，最後是紀錄與聯絡。單一深色主題。 */
+:root{
+  color-scheme:dark;
+  --bg:#06090a; --surface:#0b1011; --raise:#10181a; --ink:#dfe9e5; --muted:#7f908a; --line:#19252540; --line2:#1d2b2b;
+  --green:#3dffa2;   /* 主色／教學 */
+  --amber:#ffb454;   /* 演講分享 */
+  --cyan:#5cc8ff;    /* 工作專案 */
+  --violet:#b7a1ff;  /* 自學筆記 */
+  --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --body:'Noto Sans TC',-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;color:var(--ink);font:15px/1.75 var(--body);background:var(--bg);
+  background-image:radial-gradient(900px 420px at 78% -80px,rgba(61,255,162,.10),transparent 70%),
+    linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:auto,44px 44px,44px 44px;background-attachment:scroll}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--green);outline-offset:3px}
+::selection{background:var(--green);color:#04110b}
+h1,h2,h3{text-wrap:balance}
+[hidden]{display:none!important}
+.mono{font-family:var(--mono)}
+
+/* 狀態列 */
+.bar{border-bottom:1px solid var(--line2);font:12.5px/1 var(--mono);letter-spacing:.04em}
+.bar .wrap{display:flex;align-items:center;gap:22px;padding-block:13px;flex-wrap:wrap}
+.who{margin-right:auto;color:var(--muted)}.who b{color:var(--green);font-weight:700}
+.bar nav{display:flex;gap:18px;flex-wrap:wrap}
+.bar nav a{color:var(--muted)}.bar nav a:hover{color:var(--green)}
+.bar nav a::before{content:'./';opacity:.5}
+
+/* Hero */
+.top{padding:56px 0 44px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:end}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}.top{padding:36px 0 30px}}
+.kicker{font:12px/1.6 var(--mono);letter-spacing:.22em;color:var(--green);margin:0 0 18px}
+h1{font:900 clamp(52px,10vw,112px)/1.02 var(--body);letter-spacing:-.02em;margin:0;color:#f4fbf8}
+.caret{display:inline-block;width:.42em;height:.86em;margin-left:.1em;background:var(--green);vertical-align:-.06em;box-shadow:0 0 24px rgba(61,255,162,.55);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);max-width:30em;margin:22px 0 0;font-size:15.5px}
+.lead b{color:var(--ink);font-weight:500}
+.term{background:linear-gradient(180deg,var(--raise),var(--surface));border:1px solid var(--line2);border-radius:10px;box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(61,255,162,.05);overflow:hidden;min-width:0}
+.term-h{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line2);font:11.5px/1 var(--mono);color:var(--muted)}
+.term-h i{width:9px;height:9px;border-radius:50%;background:#2a3838}
+.term-h span{margin-left:8px}
+.term-b{padding:16px 18px 18px;font:13px/1.9 var(--mono);overflow-wrap:anywhere}
+.term-b .c{color:var(--muted)}.term-b .c::before{content:'$ ';color:var(--green)}
+.term-b .o{color:var(--ink);padding-left:1.25em}
+.term-b .o b{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
+.term-b .o .zh{font-family:var(--body)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:8px;vertical-align:1px}
+.dot.live{background:var(--green);box-shadow:0 0 10px var(--green)}
+
+/* 搜尋與篩選 */
+.tools{position:sticky;top:0;z-index:5;background:rgba(6,9,10,.86);backdrop-filter:blur(10px);border-block:1px solid var(--line2)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
+.find{flex:1 1 240px;min-width:0;display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid var(--line2);border-radius:6px;background:var(--surface);font-family:var(--mono)}
+.find:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(61,255,162,.12)}
+.find::before{content:'>';color:var(--green);font-weight:700}
+.find input{flex:1;min-width:0;font:14px/1 var(--body);padding:11px 0;border:0;outline:0;background:transparent;color:var(--ink)}
+.find input::placeholder{color:#55645f}
+.find kbd{font:11px/1 var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:4px;padding:4px 7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:12.5px/1 var(--body);cursor:pointer;padding:10px 13px;border-radius:6px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.chip:hover{border-color:var(--c,var(--green))}
+.chip i{width:7px;height:7px;background:var(--c,var(--green));box-shadow:0 0 8px var(--c,var(--green))}
+.chip span{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--c,var(--green));border-color:var(--c,var(--green));color:#04110b;font-weight:700}
+.chip[aria-pressed="true"] span{color:inherit;opacity:.7}
+.chip[aria-pressed="true"] i{background:#04110b;box-shadow:none}
+@media (max-width:640px){.tools{position:static}.find kbd{display:none}}
+
+/* 區段與卡片 */
+section{padding:46px 0 6px;--c:var(--green)}
+.head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h2{font:700 clamp(21px,3vw,26px)/1.35 var(--body);margin:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;color:#f4fbf8}
+h2 i{display:none}
+h2::before{font:500 13px/1 var(--mono);color:var(--c);letter-spacing:.04em}
+#latest h2::before{content:'~/latest/'}#talks h2::before{content:'~/talks/'}#teaching h2::before{content:'~/teaching/'}
+#projects h2::before{content:'~/projects/'}#study h2::before{content:'~/study/'}#courses h2::before{content:'~/courses/'}
+#record h2::before{content:'~/record.log'}#contact h2::before{content:'~/contact/'}
+.head .n{font:12px/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-size:13.5px;margin:6px 0 18px;max-width:44em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:7px;min-width:0;background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:18px 18px 14px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease}
+.card::before{content:'';position:absolute;left:-1px;top:16px;width:2px;height:22px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.card:hover{transform:translateY(-3px);border-color:var(--c);background:var(--raise);box-shadow:0 18px 40px -22px var(--c)}
+.card h3{font-size:16.5px;font-weight:700;line-height:1.45;margin:0;overflow-wrap:anywhere;color:#f4fbf8}
+.card:hover h3{color:var(--c)}
+.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65;flex:1}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2);font:11.5px/1.6 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{color:var(--c);font-family:var(--body);font-size:12px}
+.tag::before{content:'['}.tag::after{content:']'}
+.new{background:var(--green);color:#04110b;border-radius:3px;padding:0 6px;font-weight:700;letter-spacing:.08em}
+.go{margin-left:auto}
+.card:hover .go{color:var(--c)}
+[data-cat="talks"]{--c:var(--amber)}[data-cat="teaching"]{--c:var(--green)}[data-cat="projects"]{--c:var(--cyan)}[data-cat="study"]{--c:var(--violet)}
+.empty{color:var(--muted);padding:40px 0 10px;font-family:var(--mono)}
+.empty::before{content:'! ';color:var(--amber)}
+
+/* 紀錄 */
+.about{margin-top:56px;border-top:1px solid var(--line2)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 44px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--green)}
+.rows li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line2);font-size:14.5px}
+.rows li:hover{background:rgba(61,255,162,.04)}
+.rows .y{font:12.5px/1.9 var(--mono);color:var(--green);font-variant-numeric:tabular-nums}
+.rows small{display:block;color:var(--muted);font-size:13px;line-height:1.6}
+h3.sub{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;color:var(--muted);margin:28px 0 10px}
+h3.sub::before{content:'# ';color:var(--green)}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:10px}
+.mail{font:500 clamp(16px,3.2vw,22px)/1.4 var(--mono);user-select:all;overflow-wrap:anywhere;color:#f4fbf8}
+.btn{font:700 12.5px/1 var(--body);cursor:pointer;padding:11px 16px;border-radius:6px;border:1px solid var(--green);background:transparent;color:var(--green)}
+.btn:hover{background:var(--green);color:#04110b}
+footer{margin-top:56px;border-top:1px solid var(--line2);padding:20px 0 44px;color:var(--muted);font:12px/1.8 var(--mono)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+footer a:hover{color:var(--green)}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <span class="who"><b>erin</b>@salimpo:~$</span>
+  <nav aria-label="快速前往">
+    <a href="#talks">talks</a><a href="#teaching">teaching</a><a href="#projects">projects</a><a href="#study">study</a><a href="#record">record</a><a href="#contact">contact</a>
+  </nav>
+</div></div>
+
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kicker">// PERSONAL PORTAL · TAITUNG 23.3°N 121.4°E</p>
+    <h1>山海入口<span class="caret" aria-hidden="true"></span></h1>
+    <p class="lead"><b>賴奕芸 Erin Lai</b>，寧埔國小 Salimpo 阿美山海文化實驗小學課程研發主任。我做過的演講分享、教學網站與工作專案，全部從這裡進去。</p>
+  </div>
+  <div class="term" role="group" aria-label="網站狀態">
+    <div class="term-h"><i></i><i></i><i></i><span>zsh · erin@salimpo</span></div>
+    <div class="term-b">
+      <div class="c">whoami</div>
+      <div class="o"><span class="zh">賴奕芸 · 課程研發主任</span></div>
+      <div class="c">ls ~/sites | wc -l</div>
+      <div class="o"><b id="fTotal">0</b> <span class="zh">個網站上線中</span></div>
+      <div class="c">git log -1 --format=%cs</div>
+      <div class="o"><b id="fLatest">–</b> <span class="zh">最新上架</span></div>
+      <div class="c">./sync --watch</div>
+      <div class="o"><i class="dot" id="fDot"></i><span class="zh" id="fStatus">正在向 GitHub 確認有沒有新網站</span></div>
+    </div>
+  </div>
+</div></header>
+
+<div class="tools"><div class="wrap">
+  <div class="find">
+    <label for="q" hidden>搜尋網站</label>
+    <input id="q" type="search" placeholder="搜尋網站，例如：野菜、古謠、族語、課表" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="依分類篩選"></div>
+</div></div>
+
+<main class="wrap">
+  <section id="latest">
+    <div class="head"><h2>最新上架</h2></div>
+    <p class="note">最近建立的三個網站。新網站發布到 GitHub Pages 後，會自動出現在這裡。</p>
+    <div class="grid" id="latestGrid"></div>
+  </section>
+  <div id="sections"></div>
+  <p class="empty" id="empty" hidden>找不到符合的網站，換個關鍵字試試。</p>
+
+  <div class="about" id="about">
+    <section id="courses">
+      <div class="head"><h2><i></i>課程設計</h2></div>
+      <p class="note">從部落知識出發的跨域課程，四門代表課程都獲得全國性教案獎項。</p>
+      <ul class="rows">
+        <li><span class="y">2025</span><span>野菜探險家<small>跟著部落野菜文化上山採集，延伸出版《Awos 野菜探險記》繪本。天下雜誌永續台灣創意教案 全國首獎</small></span></li>
+        <li><span class="y">2024</span><span>文化書寫：山海之間的永續實踐<small>用文化書寫記錄山海生活。天下雜誌永續台灣創意教案 全國首獎</small></span></li>
+        <li><span class="y">2023</span><span>潮間帶<small>潮間帶生態與阿美族採集文化的環境教育課程。微笑台灣創意教案 日月光環境教育獎</small></span></li>
+        <li><span class="y">2022</span><span>阿美族傳統竹筏<small>跟著部落耆老造一艘真的竹筏。微笑台灣創意教案 最佳創意獎</small></span></li>
+      </ul>
+    </section>
+
+    <section id="record">
+      <div class="head"><h2><i></i>演講、出版與獲獎</h2></div>
+      <p class="note">走出教室的分享，和孩子們一起做出來的作品與成績。</p>
+      <div class="cols">
+        <div>
+          <h3 class="sub">演講與研習</h3>
+          <ul class="rows">
+            <li><span class="y">114 學年</span><span>臺東縣原住民族教育資源中心子計畫 系列研習<small>講師</small></span></li>
+            <li><span class="y">2025</span><span>阿美族語言永續發展會議<small>分享人｜透過阿美族歌謠用作傳續阿美族語的教學方法</small></span></li>
+            <li><span class="y">2024</span><span>天下雜誌教師共學營「海洋生物多樣性」<small>講師</small></span></li>
+            <li><span class="y">2024</span><span>第三屆臺灣原住民族知識體系研討會<small>論文發表｜阿美族生活歌謠的延續創作與文化印象</small></span></li>
+          </ul>
+          <h3 class="sub">出版作品</h3>
+          <ul class="rows">
+            <li><span class="y">2026</span><span>我們與山海之間的故事<small>書籍｜編輯出版</small></span></li>
+            <li><span class="y">2025</span><span>Awos 野菜探險記<small>繪本｜編著</small></span></li>
+            <li><span class="y">2024</span><span>寧埔國小阿美歌謠集<small>專輯｜製作發行</small></span></li>
+            <li><span class="y">2024</span><span>O'olic no 'orip 生活的詩<small>書籍｜編輯出版</small></span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">個人獲獎</h3>
+          <ul class="rows">
+            <li><span class="y">2025</span><span>天下雜誌永續台灣創意教案 全國首獎（野菜探險家）</span></li>
+            <li><span class="y">2024</span><span>天下雜誌永續台灣創意教案 全國首獎（文化書寫）</span></li>
+            <li><span class="y">2023</span><span>台灣永續教育獎 傑出永續教案銀獎</span></li>
+            <li><span class="y">2023</span><span>微笑台灣創意教案 日月光環境教育獎（潮間帶）</span></li>
+            <li><span class="y">2023</span><span>親子天下教育創新 100 入選</span></li>
+            <li><span class="y">2023</span><span>教育部國教署戶外教育教學歷程短片組 佳作</span></li>
+            <li><span class="y">2023</span><span>原住民族文化科教獎 傑出教師指導獎</span></li>
+            <li><span class="y">2022</span><span>微笑台灣創意教案 最佳創意獎（阿美族傳統竹筏）</span></li>
+          </ul>
+          <h3 class="sub">指導學生獲獎</h3>
+          <ul class="rows">
+            <li><span class="y">2026</span><span>原住民族文化與科學展覽會 國小組銀熊獎暨原住民族科學傳播獎</span></li>
+            <li><span class="y">2025</span><span>四健會野菜專題作業組 全國賽第三名、臺東縣賽冠軍與亞軍</span></li>
+            <li><span class="y">2023</span><span>柯華葳線上數位閱讀專題探究競賽 全國第一名（特優）</span></li>
+            <li><span class="y">2021–23</span><span>原住民族學生雲端科學展覽會 第 14 屆金熊獎、第 13 屆銀熊獎、第 12 屆佳作</span></li>
+            <li><span class="y">2022</span><span>VR 跨域盃全國虛擬實境創作大賽 國小高年級組全國第一名</span></li>
+            <li><span class="y">2022</span><span>神腦紀錄片競賽 兒少組入選（海祭、製筏）</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="head"><h2><i></i>合作邀約</h2></div>
+      <p class="note">歡迎課程合作、研習講座與文化教育相關邀約。</p>
+      <div class="mailrow">
+        <span class="mail" id="mail">laierin615@gmail.com</span>
+        <button class="btn" id="copyBtn" type="button">複製信箱</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 賴奕芸 · Salimpo 阿美山海文化實驗小學 · exit 0</span>
+  <span><a href="https://claude.ai/artifact/LrqS7ecH95o7tk92efqvPB" target="_blank" rel="noopener">私人區（Erin 專用）</a></span>
+</div></footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+   * 設定區：之後要調整，只需要改這一段。
+   * - 新的 GitHub Pages 網站會自動出現，不必改這裡。
+   * - 想指定分類：在 GitHub repo 加上 topic（talk / teaching / project / study），
+   *   或在 OVERRIDES 加一筆。
+   * - 不是 GitHub 的網站（Google Sites、公開的 Claude 頁面）加在 EXTRA_SITES。
+   * ===================================================================== */
+  var CONFIG = {
+    githubUser: 'laierin615',
+    cacheMinutes: 30,
+    newWithinDays: 30,
+    latestCount: 3
+  };
+
+  var CATEGORIES = [
+    { id: 'talks',    label: '演講分享', note: '把簡報與研習筆記做成網頁，隨時開啟、隨處分享。' },
+    { id: 'teaching', label: '教學',     note: '給學生與課堂用的教材網站、互動電子書與學習遊戲。' },
+    { id: 'projects', label: '工作專案', note: '學校課程資源、田調採譜與校務工具。' },
+    { id: 'study',    label: '自學筆記', note: '教檢準備與專書導讀，把自己的學習也做成網站。' }
+  ];
+
+  /* repo topic → 分類 */
+  var TOPIC_TO_CATEGORY = {
+    talk: 'talks', talks: 'talks', speech: 'talks', slides: 'talks',
+    teaching: 'teaching', course: 'teaching', lesson: 'teaching', game: 'teaching',
+    project: 'projects', work: 'projects', tool: 'projects',
+    study: 'study', notes: 'study'
+  };
+
+  /* 沒有 topic 時，依說明文字猜分類（由上而下，先中先贏；都沒中歸「教學」） */
+  var KEYWORD_RULES = [
+    { category: 'talks',    pattern: /簡報|演講|分享|研習|論壇|說明會|presentation|talk|slides|deck/i },
+    { category: 'study',    pattern: /教檢|教甄|複習|考古題|口試|導讀|quiz|review/i },
+    { category: 'projects', pattern: /工具|計畫|行政|排課|巡查|後台|訪視|採譜|tool|tracker/i }
+  ];
+
+  /* 不顯示的 repo：測試頁、舊版本、個人跳轉頁 */
+  var HIDDEN_REPOS = [
+    'github-test', 'final-test', 'o', '-', 'ssc', 'dk',
+    'lailiai', 'erinlai', 'indigenous-science-game', 'indigenous-science-game-2', 'curriculumrpg'
+  ];
+
+  /* 個別網站的標題、說明、分類與類型籤（沒列在這裡的 repo 會自動產生） */
+  var OVERRIDES = {
+    'mipacing-presentation':            { title: '耆老好會・Pacing 海味藏冰箱', description: '解密阿美族 Mipacing 漁獵文化，114 學年度科展網頁簡報。', category: 'talks', tag: '科展簡報' },
+    'chen-shi-cong-workshop-notes':     { title: '實驗教育研習筆記', description: '陳世聰校長 5/5 研習筆記，加上 Salimpo 的在地應用設計。', category: 'talks', tag: '研習筆記' },
+    'indigenous-cultural-learning-115': { title: '原民文化學習場域說明會', description: '115 年度營造原住民族文化學習場域實施計畫，核定說明會圖解。', category: 'talks', tag: '說明會' },
+    'radiw-guyao':                      { title: 'Radiw 古謠×未來式', description: '帶學生一起完成仿古謠創作，2026/10/28 線上分享。', category: 'talks', tag: '線上分享' },
+
+    'laierindateng':               { title: 'Dateng 野菜探險家', description: '野菜探險家課程主站，含 2026 原民教育論壇線上簡報。', category: 'teaching', tag: '課程教材' },
+    'shanhai-podcast':             { title: '山海之聲 Podcast 專題', description: 'P3-03 期末專題：教材網站、教案與簡案。', category: 'teaching', tag: '課程教材' },
+    'mblock-soccer-course':        { title: 'mBlock 足球機器人', description: '12 節課完整教材，含 Google Sheets 計分後台。', category: 'teaching', tag: '課程教材' },
+    'romantic-music-ebook':        { title: '浪漫樂派大冒險', description: '國小音樂課互動漫畫電子書：四格漫畫、12 首示範音樂、86 題隨堂考。', category: 'teaching', tag: '互動電子書' },
+    'anzhen-magic-academy':        { title: '安真魔法學院', description: '音樂教室與語文教室，含全國語文競賽國小組字音字形特訓。', category: 'teaching', tag: '學習遊戲' },
+    'amis-language-competition':   { title: 'Salimpo 族語挑戰島', description: '海岸阿美語，115 年原住民族學生語言競賽訓練網站。', category: 'teaching', tag: '族語' },
+    'little-bike-learning-island': { title: '小小單車學習島', description: '幼兒園大班 3D 數字、注音與圖像認字遊戲。', category: 'teaching', tag: '學習遊戲' },
+    'sky-eye-drone':               { title: '天空之眼：空拍機', description: '九年級自主學習專題簡報網站，DJI Avata 2。', category: 'teaching', tag: '學生專題' },
+    'laierin615music':             { title: '古調的現代新衣', description: 'Salimpo 多元智能計畫音樂課程網站。', category: 'teaching', tag: '課程教材' },
+    'yuan-ke-jie-mi':              { title: '原科解密', description: '原住民族科學闖關學習遊戲。', category: 'teaching', tag: '學習遊戲' },
+    'amis-color-game':             { title: '阿美族色彩密碼', description: '阿美族色彩文化互動遊戲。', category: 'teaching', tag: '學習遊戲' },
+    'einstein-campus-quest':       { title: '愛因斯坦校園尋寶', description: '「提問者的四把鑰匙」校園尋寶遊戲。', category: 'teaching', tag: '學習遊戲' },
+    'amis-star-checkpoint':        { title: 'Salimpo 八角星任務卡', description: '八角星線上集點打卡任務。', category: 'teaching', tag: '學習遊戲' },
+
+    'salimpo-school-resources': { title: 'Salimpo 山海學習聚落', description: '寧埔國小課程、教案、成果、文史與訪視資料。', category: 'projects', tag: '學校資源' },
+    'saopo-songs-review':       { title: "膽曼 Sa'opo 生活歌謠採譜", description: '九首女聲主旋律採譜聽校：五線譜與簡譜、MIDI、慢速錄音。', category: 'projects', tag: '田調採譜' },
+    'ningpu-115-timetable':     { title: '115 全校課表工具', description: '115 學年度全校課表自動排課與 Excel 匯出。', category: 'projects', tag: '校務工具' },
+    'daily-patrol':             { title: '工務每日巡查表', description: '工務每日巡查與運轉時數的手機填寫頁。', category: 'projects', tag: '校務工具' },
+
+    'oral-exam-review':         { title: '評量筆記・口試特訓', description: '教育測驗與學習評量期中口試：理論背誦、語音朗讀與關鍵字練習。', category: 'study', tag: '教檢準備' },
+    'rewire-3d-guide':          { title: 'Rewire 專書導讀', description: '《Rewire－神經可塑性》互動導讀：章節深度、3D 示意與深度問答。', category: 'study', tag: '專書導讀' },
+    'fit-quest-loop':           { title: 'Fit Quest Loop', description: '把健身循環走成一段旅程：關卡推進、圖鑑收集與教檢題庫。', category: 'study', tag: '習慣養成' },
+    'edu-philosophy-review':    { title: '教育哲學考古題複習', description: '國小教甄教育哲學考古題遊戲式複習。', category: 'study', tag: '教檢準備' },
+    'jiaoji-quiz':              { title: '教育社會學複習遊戲', description: '教檢複習遊戲，教育社會學（114 學年度）。', category: 'study', tag: '教檢準備' },
+    'teaching-principles-quiz': { title: '教學原理村', description: '教學原理任務式複習測驗。', category: 'study', tag: '教檢準備' },
+    'classroom-quiz':           { title: '班級經營複習', description: '班級經營期中考複習。', category: 'study', tag: '教檢準備' }
+  };
+
+  /* 不在 GitHub 上的網站 */
+  var EXTRA_SITES = [
+    { id: 'google-sites-salimpoamis', title: 'Salimpo 課研處網頁', description: '學校課程研發處官方網頁。', url: 'https://sites.google.com/view/salimpoamis', category: 'projects', tag: '學校資源', host: 'Google Sites', created: null }
+  ];
+
+  /* 內建清單（2026/12/10）。GitHub 連不上時顯示這份；連得上就以即時資料為準。 */
+  var SNAPSHOT = [
+    ['shanhai-podcast', '2026-11-24'], ['daily-patrol', '2026-11-17'], ['anzhen-magic-academy', '2026-11-16'],
+    ['romantic-music-ebook', '2026-11-15'], ['radiw-guyao', '2026-10-28'], ['oral-exam-review', '2026-10-24'],
+    ['saopo-songs-review', '2026-10-20'], ['little-bike-learning-island', '2026-10-12'], ['salimpo-school-resources', '2026-10-07'],
+    ['amis-language-competition', '2026-10-07'], ['rewire-3d-guide', '2026-10-06'], ['fit-quest-loop', '2026-09-02'],
+    ['sky-eye-drone', '2026-08-23'], ['einstein-campus-quest', '2026-08-18'], ['ningpu-115-timetable', '2026-08-12'],
+    ['yuan-ke-jie-mi', '2026-06-29'], ['mblock-soccer-course', '2026-06-28'], ['amis-star-checkpoint', '2026-06-16'],
+    ['amis-color-game', '2026-06-10'], ['edu-philosophy-review', '2026-06-03'], ['jiaoji-quiz', '2026-05-13'],
+    ['indigenous-cultural-learning-115', '2026-05-12'], ['chen-shi-cong-workshop-notes', '2026-05-05'], ['mipacing-presentation', '2026-04-29'],
+    ['laierin615music', '2026-04-24'], ['classroom-quiz', '2026-04-17'], ['teaching-principles-quiz', '2026-04-15'],
+    ['laierindateng', '2026-03-24']
+  ].map(function (pair) {
+    return { name: pair[0], description: null, homepage: null, topics: [], created_at: pair[1], has_pages: true, fork: false };
+  });
+
+  /* =====================================================================
+   * 資料處理（純函式）
+   * ===================================================================== */
+
+  /** 依 topic、再依說明關鍵字決定分類。 */
+  function resolveCategory(repo) {
+    var topics = repo.topics || [];
+    for (var i = 0; i < topics.length; i++) {
+      var mapped = TOPIC_TO_CATEGORY[String(topics[i]).toLowerCase()];
+      if (mapped) return mapped;
+    }
+    var text = (repo.description || '') + ' ' + repo.name;
+    for (var j = 0; j < KEYWORD_RULES.length; j++) {
+      if (KEYWORD_RULES[j].pattern.test(text)) return KEYWORD_RULES[j].category;
+    }
+    return 'teaching';
+  }
+
+  /** 沒有手動標題時，取說明的第一段當標題；太長或沒有說明就用 repo 名稱。 */
+  function deriveTitle(repo) {
+    var first = (repo.description || '').split(/[｜|：:]| — | - /)[0].trim();
+    return first && first.length <= 22 ? first : repo.name;
+  }
+
+  /** 這個 repo 是否該列為網站。 */
+  function isListableRepo(repo) {
+    var selfRepo = (CONFIG.githubUser + '.github.io').toLowerCase();
+    return repo.has_pages === true && repo.fork !== true && repo.archived !== true &&
+      repo.name.toLowerCase() !== selfRepo && HIDDEN_REPOS.indexOf(repo.name) === -1;
+  }
+
+  /** GitHub repo → 網站資料。 */
+  function repoToSite(repo) {
+    var override = OVERRIDES[repo.name] || {};
+    var homepage = repo.homepage && /^https?:\/\//.test(repo.homepage) ? repo.homepage : null;
+    return {
+      id: repo.name,
+      title: override.title || deriveTitle(repo),
+      description: override.description || repo.description || '',
+      url: homepage || ('https://' + CONFIG.githubUser + '.github.io/' + repo.name + '/'),
+      category: override.category || resolveCategory(repo),
+      tag: override.tag || '',
+      host: 'GitHub Pages',
+      created: repo.created_at ? String(repo.created_at).slice(0, 10) : null
+    };
+  }
+
+  /** repo 清單 → 依建立日期由新到舊排序的網站清單（含 EXTRA_SITES）。 */
+  function buildSites(repos) {
+    return repos.filter(isListableRepo).map(repoToSite).concat(EXTRA_SITES).sort(function (a, b) {
+      return (b.created || '').localeCompare(a.created || '');
+    });
+  }
+
+  function isNew(site) {
+    if (!site.created) return false;
+    var ageDays = (Date.now() - new Date(site.created + 'T00:00:00').getTime()) / 86400000;
+    return ageDays >= 0 && ageDays <= CONFIG.newWithinDays;
+  }
+
+  function formatDate(iso) { return iso ? iso.replace(/-/g, '/') : ''; }
+
+  function categoryLabel(id) {
+    for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i].label;
+    return id;
+  }
+
+  /* =====================================================================
+   * 畫面
+   * ===================================================================== */
+  var state = { sites: [], filter: 'all', query: '' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tagName, className, text) {
+    var node = document.createElement(tagName);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function renderCard(site, showCategory) {
+    var card = el('a', 'card');
+    card.href = site.url; card.target = '_blank'; card.rel = 'noopener';
+    card.dataset.cat = site.category;
+    card.appendChild(el('h3', '', site.title));
+    card.appendChild(el('p', '', site.description));
+    var meta = el('div', 'meta');
+    if (isNew(site)) meta.appendChild(el('span', 'new', 'NEW'));
+    var label = showCategory ? categoryLabel(site.category) : site.tag;
+    if (label) meta.appendChild(el('span', 'tag', label));
+    if (site.created) meta.appendChild(el('span', '', formatDate(site.created)));
+    meta.appendChild(el('span', 'go', site.host + ' ↗'));
+    card.appendChild(meta);
+    return card;
+  }
+
+  function matchesQuery(site) {
+    if (!state.query) return true;
+    var haystack = [site.title, site.description, site.tag, categoryLabel(site.category), site.id].join(' ').toLowerCase();
+    return haystack.indexOf(state.query) !== -1;
+  }
+
+  function renderChips() {
+    var box = $('chips');
+    box.textContent = '';
+    var entries = [{ id: 'all', label: '全部' }].concat(CATEGORIES);
+    entries.forEach(function (entry) {
+      var count = state.sites.filter(function (site) { return entry.id === 'all' || site.category === entry.id; }).length;
+      var chip = el('button', 'chip');
+      chip.type = 'button';
+      chip.setAttribute('aria-pressed', String(state.filter === entry.id));
+      if (entry.id !== 'all') { chip.dataset.cat = entry.id; chip.appendChild(el('i')); }
+      chip.appendChild(document.createTextNode(entry.label));
+      chip.appendChild(el('span', '', String(count)));
+      chip.addEventListener('click', function () { state.filter = entry.id; render(); });
+      box.appendChild(chip);
+    });
+  }
+
+  function renderSections() {
+    var box = $('sections');
+    box.textContent = '';
+    var shown = 0;
+    CATEGORIES.forEach(function (category) {
+      if (state.filter !== 'all' && state.filter !== category.id) return;
+      var sites = state.sites.filter(function (site) { return site.category === category.id && matchesQuery(site); });
+      if (!sites.length) return;
+      shown += sites.length;
+      var section = el('section');
+      section.id = category.id; section.dataset.cat = category.id;
+      var head = el('div', 'head');
+      var heading = el('h2');
+      heading.appendChild(el('i'));
+      heading.appendChild(document.createTextNode(category.label));
+      head.appendChild(heading);
+      head.appendChild(el('span', 'n', sites.length + ' 個網站'));
+      section.appendChild(head);
+      section.appendChild(el('p', 'note', category.note));
+      var grid = el('div', 'grid');
+      sites.forEach(function (site) { grid.appendChild(renderCard(site, false)); });
+      section.appendChild(grid);
+      box.appendChild(section);
+    });
+    $('empty').hidden = shown > 0;
+  }
+
+  function renderLatest() {
+    var browsing = state.filter === 'all' && !state.query;
+    $('latest').hidden = !browsing;
+    if (!browsing) return;
+    var grid = $('latestGrid');
+    grid.textContent = '';
+    state.sites.filter(function (site) { return site.created; }).slice(0, CONFIG.latestCount)
+      .forEach(function (site) { grid.appendChild(renderCard(site, true)); });
+  }
+
+  function render() {
+    $('fTotal').textContent = String(state.sites.length);
+    var newest = state.sites.filter(function (site) { return site.created; })[0];
+    $('fLatest').textContent = newest ? formatDate(newest.created) : '–';
+    renderChips();
+    renderLatest();
+    renderSections();
+  }
+
+  function setStatus(isLive, text) {
+    $('fDot').className = 'dot' + (isLive ? ' live' : '');
+    $('fStatus').textContent = text;
+  }
+
+  /* =====================================================================
+   * 向 GitHub 取得即時 repo 清單（含快取與錯誤處理）
+   * ===================================================================== */
+  var CACHE_KEY = 'shanhai-portal-repos-v1';
+
+  function readCache() {
+    try {
+      var cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+      if (cached && Array.isArray(cached.repos) && Date.now() - cached.savedAt < CONFIG.cacheMinutes * 60000) return cached;
+    } catch (error) { /* 沒有快取或瀏覽器不允許，直接重新抓 */ }
+    return null;
+  }
+
+  function writeCache(repos) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), repos: repos })); }
+    catch (error) { /* 存不了不影響顯示 */ }
+  }
+
+  /** 只留畫面需要的欄位，快取才不會太大。 */
+  function slimRepo(repo) {
+    return { name: repo.name, description: repo.description, homepage: repo.homepage, topics: repo.topics || [],
+      created_at: repo.created_at, has_pages: repo.has_pages, fork: repo.fork, archived: repo.archived };
+  }
+
+  async function fetchAllRepos() {
+    var all = [];
+    for (var page = 1; page <= 5; page++) {
+      var response = await fetch('https://api.github.com/users/' + CONFIG.githubUser + '/repos?per_page=100&sort=created&page=' + page,
+        { headers: { Accept: 'application/vnd.github+json' } });
+      if (!response.ok) throw new Error('GitHub 回應 ' + response.status + (response.status === 403 ? '（短時間內查詢太多次，稍後會自動恢復）' : ''));
+      var batch = await response.json();
+      all = all.concat(batch.map(slimRepo));
+      if (batch.length < 100) break;
+    }
+    return all;
+  }
+
+  function clock(ms) {
+    var d = new Date(ms);
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+
+  async function syncWithGitHub() {
+    var cached = readCache();
+    if (cached) {
+      state.sites = buildSites(cached.repos);
+      render();
+      setStatus(true, '已和 GitHub 同步 · ' + clock(cached.savedAt));
+      return;
+    }
+    try {
+      var repos = await fetchAllRepos();
+      writeCache(repos);
+      state.sites = buildSites(repos);
+      render();
+      setStatus(true, '已和 GitHub 同步 · ' + clock(Date.now()));
+    } catch (error) {
+      setStatus(false, '暫時連不上 GitHub，顯示 2026/12/10 的清單。' + (error && error.message ? error.message : ''));
+    }
+  }
+
+  /* =====================================================================
+   * 啟動
+   * ===================================================================== */
+  state.sites = buildSites(SNAPSHOT);
+  render();
+  syncWithGitHub();
+
+  $('q').addEventListener('input', function (event) {
+    state.query = event.target.value.trim().toLowerCase();
+    renderLatest();
+    renderSections();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === '/' && document.activeElement !== $('q')) { event.preventDefault(); $('q').focus(); }
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    var button = this, address = $('mail').textContent;
+    function flash(text) { button.textContent = text; setTimeout(function () { button.textContent = '複製信箱'; }, 1800); }
+    function selectInstead() {
+      try {
+        var range = document.createRange(); range.selectNodeContents($('mail'));
+        var selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+        flash('已選取，請按複製');
+      } catch (error) { flash('請手動選取信箱'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(address).then(function () { flash('已複製'); }).catch(selectInstead);
+    else selectInstead();
+  });
+})();
+</script>
+</body>
+</html>
