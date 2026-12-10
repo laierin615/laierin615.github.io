@@ -1,4 +1,4 @@
-# 賴奕芸的山海入口
+# Erin Lai
 
 個人入口網站。單一檔案 `index.html`，放在 GitHub Pages 上，每次開啟時向 GitHub 查詢 `laierin615` 的公開 repo，凡是開了 Pages 的都會自動列出。
 
