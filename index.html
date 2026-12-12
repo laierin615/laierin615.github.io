@@ -116,6 +116,7 @@ h2::before{font:500 15px/1 var(--mono);color:var(--c);letter-spacing:.04em}
 .card:hover .thumb::after{opacity:0}
 .thumb .path{position:absolute;left:10px;bottom:8px;z-index:1;font:12px/1 var(--mono);color:#dfe9e5;background:rgba(6,9,10,.78);padding:5px 8px;border-radius:4px;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .thumb .path::before{content:'~/';color:var(--c)}
+.thumb .lock{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:1;font:700 13px/1 var(--mono);letter-spacing:.14em;color:var(--c);background:rgba(6,9,10,.86);border:1px solid var(--c);padding:9px 14px;border-radius:5px;box-shadow:0 0 18px color-mix(in srgb,var(--c) 35%,transparent);white-space:nowrap}
 .card:hover{transform:translateY(-3px);border-color:var(--c);background:var(--raise);box-shadow:0 18px 40px -22px var(--c)}
 .card h3{font-size:19.5px;font-weight:700;line-height:1.45;margin:0;overflow-wrap:anywhere;color:#f4fbf8}
 .card:hover h3{color:var(--c)}
@@ -397,6 +398,7 @@ h1.glitch #title{animation:glitch .38s steps(2) 1}
 
   /* 不在 GitHub 上的網站 */
   var EXTRA_SITES = [
+    { id: 'quizbank', title: '國小教檢・教甄題庫', description: '歷屆教檢與各縣市教甄選擇題：Quick Quiz、模擬考（申論題 AI 批改）、重點卡、錯題本與每日錯題講義。有密碼保護，只供本人使用。', url: 'https://quizbank-9h8.pages.dev/', category: 'study', tag: '需登入', host: 'Cloudflare Pages', created: null, locked: true, pinned: true },
     { id: 'google-sites-salimpoamis', title: 'Salimpo 課研處網頁', description: '學校課程研發處官方網頁。', url: 'https://sites.google.com/view/salimpoamis', category: 'projects', tag: '學校資源', host: 'Google Sites', created: null }
   ];
 
@@ -466,6 +468,7 @@ h1.glitch #title{animation:glitch .38s steps(2) 1}
   /** repo 清單 → 依建立日期由新到舊排序的網站清單（含 EXTRA_SITES）。 */
   function buildSites(repos) {
     return repos.filter(isListableRepo).map(repoToSite).concat(EXTRA_SITES).sort(function (a, b) {
+      if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
       return (b.created || '').localeCompare(a.created || '');
     });
   }
@@ -542,6 +545,11 @@ h1.glitch #title{animation:glitch .38s steps(2) 1}
   function renderThumb(site) {
     var thumb = el('div', 'thumb');
     thumb.style.backgroundImage = generatedCover(site);
+    if (site.locked) {
+      thumb.appendChild(el('span', 'lock', 'LOCKED · 需登入'));
+      thumb.appendChild(el('span', 'path', site.host));
+      return thumb;
+    }
     var image = document.createElement('img');
     image.alt = '';
     image.loading = 'lazy';
